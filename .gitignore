@@ -1,0 +1,9 @@
+# data & unggahan milik server, jangan ikut ke repo
+data/*.json
+data/*.lock
+data/*.tmp
+uploads/*
+!uploads/.htaccess
+!uploads/.gitkeep
+*.tmp
+.DS_Store
