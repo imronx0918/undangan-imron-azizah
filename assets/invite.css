@@ -97,6 +97,9 @@ p{margin:0}
 #open{margin-top:6px}
 /* cadangan layar sangat pendek: tombol buka tetap terlihat di bawah layar */
 .locked #open{position:sticky;bottom:max(14px,env(safe-area-inset-bottom));z-index:3}
+/* sampul setinggi layar; ilustrasi hanya mengecil bila isi benar-benar tidak muat (animasi tidak dihitung) */
+.locked #cover{height:100vh;height:100svh}
+#cover .ill{flex:0 1 auto;min-height:150px}
 
 /* save the date */
 .thread{display:block;width:calc(100% + 48px);margin:14px -24px 4px;height:auto}

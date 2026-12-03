@@ -269,19 +269,6 @@ addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimat
 if ('ResizeObserver' in window && tl) new ResizeObserver(drawTimeline).observe(tl);
 addEventListener('resize', drawTimeline);
 
-/* ---------- sampul selalu muat satu layar: ilustrasi mengecil bila isi lebih tinggi dari layar ---------- */
-const cover = $('#cover'), couple = $('#couple');
-const fitCover = () => {
-  if (!document.body.classList.contains('locked')) return;
-  couple.style.width = '';
-  const over = cover.scrollHeight - innerHeight;
-  if (over > 0) couple.style.width = Math.max(120, couple.getBoundingClientRect().width - over * 240 / 234) + 'px';
-};
-fitCover();
-addEventListener('resize', fitCover);
-addEventListener('load', fitCover);
-if (document.fonts) document.fonts.ready.then(fitCover);
-
 /* ---------- buka undangan: tirai lingkaran lalu terangkat ---------- */
 const curtain = $('#curtain'), openBtn = $('#open');
 const unlock = () => {
