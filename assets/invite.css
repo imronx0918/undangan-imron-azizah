@@ -168,9 +168,27 @@ p{margin:0}
 
 /* tanda kasih */
 .gift-ico{width:54px;display:block;margin:0 auto 6px}
-.accts{display:grid;gap:14px}
-.acct{text-align:center}
-.acct .no{font-family:var(--fh);font-size:28px;color:var(--ink);letter-spacing:.06em;margin:2px 0;overflow-wrap:anywhere}
+.accts{display:grid;gap:18px;margin-top:22px}
+/* kartu rekening bergaya kartu ATM; font sendiri, tidak ikut font tema */
+.acct{--af:"Outfit",system-ui,sans-serif;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:212px;padding:22px 22px 20px;border-radius:18px;text-align:left;color:#fff;font-family:var(--af);
+  background:radial-gradient(120% 90% at 100% 0,rgba(255,255,255,.22),transparent 55%),linear-gradient(135deg,var(--c),var(--cd));
+  box-shadow:0 18px 34px -14px var(--cd),inset 0 1px 0 rgba(255,255,255,.25)}
+.acct::before,.acct::after{content:"";position:absolute;border-radius:50%;border:1.5px solid rgba(255,255,255,.14);pointer-events:none}
+.acct::before{width:260px;height:260px;right:-120px;bottom:-150px}
+.acct::after{width:170px;height:170px;right:-40px;bottom:-110px}
+.acct-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.acct-bank{font-weight:600;font-size:15px;letter-spacing:.08em;text-transform:uppercase;line-height:1.3}
+.acct-chip{width:42px;flex:none;fill:#e9c46a;stroke:#b08a2e;stroke-width:1.2}
+.acct-no{font-family:"Space Mono",ui-monospace,monospace;font-weight:700;font-size:clamp(20px,6.4vw,26px);letter-spacing:.06em;line-height:1.2;overflow-wrap:anywhere;text-shadow:0 1px 0 rgba(0,0,0,.18)}
+.acct-bot{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;position:relative;z-index:1}
+.acct-lbl{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.acct-nama{display:block;font-weight:500;font-size:17px;line-height:1.3}
+.acct-copy{display:inline-flex;align-items:center;gap:6px;flex:none;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.45);border-radius:99px;background:rgba(255,255,255,.16);color:#fff;font:500 15px var(--af);cursor:pointer;backdrop-filter:blur(4px);transition:background .2s,transform .2s var(--ease)}
+.acct-copy:hover{background:rgba(255,255,255,.26)}
+.acct-copy:active{transform:scale(.96)}
+.acct-copy:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.acct-copy.ok{background:#fff;color:var(--cd)}
+.acct-copy svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* rsvp */
 .card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px;text-align:left;box-shadow:0 8px 20px rgba(60,20,20,.06)}

@@ -53,6 +53,7 @@ header('X-Content-Type-Options: nosniff');
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="<?= h(font_url($t)) ?>">
+<?php if ($showGift): ?><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Space+Mono:wght@700&display=swap"><?php endif; ?>
 <link rel="stylesheet" href="assets/invite.css<?= $v('assets/invite.css') ?>">
 <style>:root{--c:<?= $t['utama'] ?>;--paper:<?= $t['latar'] ?>;--ink:<?= $t['tinta'] ?>;--fh:"<?= $t['fontJudul'] ?>","Gochi Hand",cursive;--fb:"<?= $t['fontTeks'] ?>","Patrick Hand",system-ui,sans-serif;--fa:"<?= $t['fontArab'] ?>","Amiri",serif}</style>
 </head>

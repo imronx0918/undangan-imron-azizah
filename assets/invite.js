@@ -68,7 +68,15 @@ $('#events').innerHTML = (C.acara || []).map(a => {
 const rek = (C.hadiah && C.hadiah.rekening) || [];
 if (rek.length) {
   $('#hadiah').hidden = false;
-  $('#accts').innerHTML = rek.map(r => `<div class="card acct" data-a="tilt"><p class="small">${esc(r.bank)}</p><p class="no">${esc(r.nomor)}</p><p class="small">a.n. ${esc(r.nama)}</p><button class="btn ghost" type="button" data-copy="${esc(r.nomor)}" style="margin-top:10px">Salin nomor</button></div>`).join('');
+  // nomor ditampilkan per 4 digit agar mudah dibaca; yang disalin tetap nomor asli tanpa spasi
+  const grup = n => /^[\d\s-]+$/.test(n) ? n.replace(/\D/g, '').replace(/(\d{4})(?=\d)/g, '$1 ') : n;
+  const salin = n => /^[\d\s-]+$/.test(n) ? n.replace(/\D/g, '') : n;
+  $('#accts').innerHTML = rek.map(r => `<div class="acct" data-a="tilt">
+    <div class="acct-top"><span class="acct-bank">${esc(r.bank)}</span><svg class="acct-chip" viewBox="0 0 40 30" aria-hidden="true"><rect x="1" y="1" width="38" height="28" rx="6"/><path d="M1 11h11M1 19h11M28 11h11M28 19h11M12 1v28M28 1v28M12 15h16"/></svg></div>
+    <p class="acct-no">${esc(grup(r.nomor))}</p>
+    <div class="acct-bot"><div><span class="acct-lbl">Atas nama</span><span class="acct-nama">${esc(r.nama)}</span></div>
+    <button class="acct-copy" type="button" data-copy="${esc(salin(r.nomor))}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Salin</span></button></div>
+  </div>`).join('');
   $('#accts').addEventListener('click', async ev => {
     const b = ev.target.closest('[data-copy]'); if (!b) return;
     let ok = false;
@@ -76,8 +84,9 @@ if (rek.length) {
       const ta = document.createElement('textarea'); ta.value = b.dataset.copy; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.append(ta); ta.select();
       try { ok = document.execCommand('copy'); } catch (e2) {} ta.remove();
     }
-    b.textContent = ok ? 'Tersalin ✓' : 'Salin manual ya'; if (ok) burst(b);
-    setTimeout(() => (b.textContent = 'Salin nomor'), 1800);
+    const lbl = b.querySelector('span');
+    lbl.textContent = ok ? 'Tersalin ✓' : 'Salin manual ya'; b.classList.toggle('ok', ok); if (ok) burst(b);
+    setTimeout(() => { lbl.textContent = 'Salin'; b.classList.remove('ok'); }, 1800);
   });
 } else if (C.hadiah && C.hadiah.catatanTanpa) { $('#noGift').hidden = false; $('#noGift').textContent = C.hadiah.catatanTanpa; }
 
