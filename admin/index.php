@@ -199,6 +199,11 @@ $v = fn($f) => '?v=' . @filemtime(__DIR__ . '/' . $f);
     </div>
     <div id="rekList"></div>
     <button class="btn ghost" data-add="hadiah.rekening" type="button">+ Tambah rekening / e-wallet</button>
+    <div class="card" style="margin-top:14px">
+      <p class="hint"><b>Alamat kirim kado</b> — tampil di bawah rekening untuk tamu yang sama. Kosongkan alamat bila tidak ingin ditampilkan.</p>
+      <div class="grid2"><label>Nama penerima<input data-k="hadiah.kado.penerima" placeholder="Rofi'atul Azizah"></label><label>No. HP penerima (opsional)<input data-k="hadiah.kado.telepon" inputmode="tel" placeholder="08xxxxxxxxxx"></label></div>
+      <label>Alamat lengkap<textarea data-k="hadiah.kado.alamat" rows="3" placeholder="Jalan, RT/RW, desa, kecamatan, kabupaten, provinsi, kode pos"></textarea></label>
+    </div>
   </section>
 
   <!-- UCAPAN -->

@@ -21,6 +21,8 @@ $showGift = $guest ? !empty($guest['hadiah']) : !empty($cfg['hadiah']['untukUmum
 $pub = $cfg;
 unset($pub['situs']);
 $pub['hadiah']['rekening'] = $showGift ? $cfg['hadiah']['rekening'] : [];
+// alamat rumah = data pribadi: hanya untuk tamu yang boleh melihat tanda kasih
+$pub['hadiah']['kado'] = $showGift && $cfg['hadiah']['kado']['alamat'] !== '' ? $cfg['hadiah']['kado'] : null;
 $pub['tamu'] = ['nama' => $guestName, 'kode' => $guest ? $kode : ''];
 $pub['api'] = 'api.php';
 $pub['offset'] = ZONA[$cfg['zona']] ?? '+07:00';

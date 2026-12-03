@@ -184,7 +184,7 @@ p{margin:0}
 .acct-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .acct-bank{font-weight:600;font-size:15px;letter-spacing:.08em;text-transform:uppercase;line-height:1.3}
 .acct-chip{width:42px;flex:none;fill:#e9c46a;stroke:#b08a2e;stroke-width:1.2}
-.acct-no{font-family:"Space Mono",ui-monospace,monospace;font-weight:700;font-size:clamp(20px,6.4vw,26px);letter-spacing:.06em;line-height:1.2;overflow-wrap:anywhere;text-shadow:0 1px 0 rgba(0,0,0,.18)}
+.acct-no{font-family:"Space Mono",ui-monospace,monospace;font-weight:700;font-size:clamp(17px,5.4vw,24px);letter-spacing:.04em;line-height:1.2;overflow-wrap:anywhere;text-shadow:0 1px 0 rgba(0,0,0,.18)}
 .acct-bot{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;position:relative;z-index:1}
 .acct-lbl{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
 .acct-nama{display:block;font-weight:500;font-size:17px;line-height:1.3}
@@ -193,6 +193,18 @@ p{margin:0}
 .acct-copy:active{transform:scale(.96)}
 .acct-copy:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .acct-copy.ok{background:#fff;color:var(--cd)}
+/* kartu alamat kado: sekeluarga dengan kartu rekening, tapi terang */
+.kado{font-family:"Outfit",system-ui,sans-serif;text-align:left;padding:20px 22px;border-radius:18px;background:var(--card);border:1.5px dashed var(--line);box-shadow:0 10px 24px -16px var(--cd)}
+@supports (color:color-mix(in srgb,red,blue)){.kado{border-color:color-mix(in srgb,var(--c) 45%,transparent)}}
+.kado-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.kado-ico{width:30px;flex:none;fill:none;stroke:var(--c);stroke-width:2;stroke-linejoin:round}
+.kado-jdl{font-weight:600;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.kado-nama{font-weight:600;font-size:17px;color:var(--ink)}
+.kado-telp{font-size:15px;color:var(--muted);margin-top:2px}
+.kado-alamat{font-size:15.5px;line-height:1.5;color:var(--ink);margin-top:8px;white-space:pre-line}
+.kado .acct-copy{margin-top:14px;border-color:var(--c);background:none;color:var(--c);backdrop-filter:none}
+.kado .acct-copy:hover{background:var(--soft)}
+.kado .acct-copy.ok{background:var(--c);color:var(--paper)}
 .acct-copy svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* rsvp */

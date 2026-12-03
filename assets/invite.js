@@ -66,7 +66,8 @@ $('#events').innerHTML = (C.acara || []).map(a => {
 
 /* ---------- tanda kasih ---------- */
 const rek = (C.hadiah && C.hadiah.rekening) || [];
-if (rek.length) {
+const kado = C.hadiah && C.hadiah.kado;
+if (rek.length || kado) {
   $('#hadiah').hidden = false;
   // nomor ditampilkan per 4 digit agar mudah dibaca; yang disalin tetap nomor asli tanpa spasi
   const grup = n => /^[\d\s-]+$/.test(n) ? n.replace(/\D/g, '').replace(/(\d{4})(?=\d)/g, '$1 ') : n;
@@ -76,7 +77,12 @@ if (rek.length) {
     <p class="acct-no">${esc(grup(r.nomor))}</p>
     <div class="acct-bot"><div><span class="acct-lbl">Atas nama</span><span class="acct-nama">${esc(r.nama)}</span></div>
     <button class="acct-copy" type="button" data-copy="${esc(salin(r.nomor))}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Salin</span></button></div>
-  </div>`).join('');
+  </div>`).join('') + (kado ? `<div class="kado" data-a="up">
+    <div class="kado-top"><svg class="kado-ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 16h28v6H6ZM8 22h24v13H8ZM20 16v19M20 16c-3-6-11-7-11-2 0 3 6 2 11 2Zm0 0c3-6 11-7 11-2 0 3-6 2-11 2Z"/></svg><span class="kado-jdl">Kirim Kado</span></div>
+    ${kado.penerima ? `<p class="kado-nama">${esc(kado.penerima)}</p>` : ''}${kado.telepon ? `<p class="kado-telp">${esc(kado.telepon)}</p>` : ''}
+    <p class="kado-alamat">${esc(kado.alamat)}</p>
+    <button class="acct-copy" type="button" data-copy="${esc([kado.penerima, kado.telepon, kado.alamat].filter(Boolean).join('\n'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Salin alamat</span></button>
+  </div>` : '');
   $('#accts').addEventListener('click', async ev => {
     const b = ev.target.closest('[data-copy]'); if (!b) return;
     let ok = false;
@@ -84,9 +90,9 @@ if (rek.length) {
       const ta = document.createElement('textarea'); ta.value = b.dataset.copy; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.append(ta); ta.select();
       try { ok = document.execCommand('copy'); } catch (e2) {} ta.remove();
     }
-    const lbl = b.querySelector('span');
+    const lbl = b.querySelector('span'), asal = lbl.dataset.asal || (lbl.dataset.asal = lbl.textContent);
     lbl.textContent = ok ? 'Tersalin ✓' : 'Salin manual ya'; b.classList.toggle('ok', ok); if (ok) burst(b);
-    setTimeout(() => { lbl.textContent = 'Salin'; b.classList.remove('ok'); }, 1800);
+    setTimeout(() => { lbl.textContent = asal; b.classList.remove('ok'); }, 1800);
   });
 } else if (C.hadiah && C.hadiah.catatanTanpa) { $('#noGift').hidden = false; $('#noGift').textContent = C.hadiah.catatanTanpa; }
 

@@ -67,6 +67,7 @@ function default_config(): array
             'rekening' => [],
             'untukUmum' => false,
             'catatanTanpa' => '',
+            'kado' => ['penerima' => '', 'telepon' => '', 'alamat' => ''],
         ],
         'musik' => ['file' => '', 'judul' => '', 'artis' => '', 'otomatis' => false],
         'foto' => ['berdua' => '', 'pria' => '', 'wanita' => '', 'strip' => ['', '', ''], 'sampulMusik' => ''],
