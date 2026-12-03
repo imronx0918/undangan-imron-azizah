@@ -231,7 +231,11 @@ const io = new IntersectionObserver(es => es.forEach(e => {
 }), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
 const observeAll = () => $$('[data-a],.type,#frame,.cal,.ev,.thread,.ls-dood,.disco').forEach(n => { if (!n.classList.contains('is-in')) io.observe(n); });
 if (still) $$('[data-a],.type').forEach(n => n.classList.add('is-in'));
-else observeAll();
+else {
+  // isi sampul langsung tampil (tidak menunggu digulir): di layar pendek tombol buka bisa jatuh di luar ambang pengamat
+  requestAnimationFrame(() => requestAnimationFrame(() => $$('#cover [data-a],#cover .type').forEach(n => n.classList.add('is-in'))));
+  observeAll();
+}
 
 /* ---------- efek gulir: progres, paralaks, benang love story ---------- */
 const prog = $('#progress'), par = $$('[data-par]'), tl = $('#tl'), fg = $('.tl-line .fg'), pin = $('.tl-pin');
@@ -264,6 +268,19 @@ function frame() {
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
 if ('ResizeObserver' in window && tl) new ResizeObserver(drawTimeline).observe(tl);
 addEventListener('resize', drawTimeline);
+
+/* ---------- sampul selalu muat satu layar: ilustrasi mengecil bila isi lebih tinggi dari layar ---------- */
+const cover = $('#cover'), couple = $('#couple');
+const fitCover = () => {
+  if (!document.body.classList.contains('locked')) return;
+  couple.style.width = '';
+  const over = cover.scrollHeight - innerHeight;
+  if (over > 0) couple.style.width = Math.max(120, couple.getBoundingClientRect().width - over * 240 / 234) + 'px';
+};
+fitCover();
+addEventListener('resize', fitCover);
+addEventListener('load', fitCover);
+if (document.fonts) document.fonts.ready.then(fitCover);
 
 /* ---------- buka undangan: tirai lingkaran lalu terangkat ---------- */
 const curtain = $('#curtain'), openBtn = $('#open');
